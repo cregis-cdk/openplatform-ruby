@@ -1,0 +1,11 @@
+*.gem
+*.swp
+.DS_Store
+
+/.bundle/
+/vendor/bundle/
+Gemfile.lock
+/pkg/
+/doc/
+/.yardoc/
+/coverage/
