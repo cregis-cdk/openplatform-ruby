@@ -692,8 +692,9 @@ end
 | 环境 | `base_url` |
 |------|------------|
 | 本地 | `http://127.0.0.1:1000` |
-| SIT | `https://custody-sit.cregis.ae/openplatform` |
-| 生产 | `https://custody.cregis.ae/openplatform` |
+| SIT 沙箱 | `https://custody-sit.cregis.ae/openplatform` |
+| Keyfort 沙箱 | `https://custody.cregis.ae/openplatform` |
+| Keyfort 生产 | `https://keyfort.cregis.com/openplatform` |
 
 SDK 会自行拼接 `/api/thirdparty/...` 路径；`base_url` 末尾带不带斜杠都可以（会自动归一化）。
 
