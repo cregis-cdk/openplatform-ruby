@@ -6,11 +6,11 @@ require_relative 'signature'
 require_relative 'callback_service'
 require_relative 'http_client'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Cregis OpenPlatform Ruby SDK client.
     #
-    #   client = CregisKit::OpenPlatform::Client.new(
+    #   client = CregisCdk::OpenPlatform::Client.new(
     #     base_url: 'https://custody-sit.cregis.ae/openplatform',
     #     app_id: '00000000-0000-4000-8000-000000000000',
     #     app_secret: 'your-app-secret'
@@ -532,7 +532,7 @@ module CregisKit
         end
 
         if @debug
-          puts "[CregisKit::OpenPlatform] Callback verified: event=#{event.inspect} timestamp=#{timestamp}"
+          puts "[CregisCdk::OpenPlatform] Callback verified: event=#{event.inspect} timestamp=#{timestamp}"
         end
         event
       end

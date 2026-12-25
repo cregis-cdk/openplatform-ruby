@@ -5,7 +5,7 @@ require_relative 'test_helper'
 class SignatureTest < Minitest::Test
   include TestSupport
 
-  Signature = CregisKit::OpenPlatform::Signature
+  Signature = CregisCdk::OpenPlatform::Signature
 
   TIMESTAMP = 1_742_947_200
   NONCE = 'abc123def456'

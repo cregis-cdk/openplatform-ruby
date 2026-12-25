@@ -5,9 +5,9 @@ require_relative 'test_helper'
 class ClientConfigTest < Minitest::Test
   include TestSupport
 
-  Client = CregisKit::OpenPlatform::Client
-  SDKError = CregisKit::OpenPlatform::SDKError
-  SDKErrorCode = CregisKit::OpenPlatform::SDKErrorCode
+  Client = CregisCdk::OpenPlatform::Client
+  SDKError = CregisCdk::OpenPlatform::SDKError
+  SDKErrorCode = CregisCdk::OpenPlatform::SDKErrorCode
 
   def test_validates_base_url
     error = assert_raises(SDKError) { make_client(TestSupport::FakeTransport.new, base_url: nil) }
@@ -84,7 +84,7 @@ class ClientConfigTest < Minitest::Test
       timeout: 9
     )
     assert_equal 9, client.timeout
-    assert_kind_of CregisKit::OpenPlatform::Transports::NetHttp, client.transport
+    assert_kind_of CregisCdk::OpenPlatform::Transports::NetHttp, client.transport
   end
 
   def test_config_excludes_secret
@@ -100,7 +100,7 @@ end
 class ClientTest < Minitest::Test
   include TestSupport
 
-  Signature = CregisKit::OpenPlatform::Signature
+  Signature = CregisCdk::OpenPlatform::Signature
 
   SIMPLE_RESOURCE_METHODS = [
     ['create_treasury_unit', '/api/thirdparty/treasury/create'],
@@ -460,7 +460,7 @@ class ClientTest < Minitest::Test
     assert_equal :post, record[:method], "#{name}: method"
     assert_equal BASE_URL + expected_path, record[:url], "#{name}: url"
     assert_equal 'application/json', record[:headers]['Content-Type'], "#{name}: content type"
-    assert_equal 'cregis-kit/openplatform-ruby', record[:headers]['X-SDK-Name'], "#{name}: sdk name"
+    assert_equal 'cregis-cdk/openplatform-ruby', record[:headers]['X-SDK-Name'], "#{name}: sdk name"
 
     payload = parse_body(record)
     assert_equal %w[basic business], payload.keys, "#{name}: envelope keys"

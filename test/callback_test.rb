@@ -5,7 +5,7 @@ require_relative 'test_helper'
 class CallbackServiceTest < Minitest::Test
   include TestSupport
 
-  CallbackService = CregisKit::OpenPlatform::CallbackService
+  CallbackService = CregisCdk::OpenPlatform::CallbackService
 
   TIMESTAMP = '1713600000000'
   EVENT = 'transaction.completed'
@@ -138,11 +138,11 @@ end
 class OnCallbackTest < Minitest::Test
   include TestSupport
 
-  SDKError = CregisKit::OpenPlatform::SDKError
-  SDKErrorCode = CregisKit::OpenPlatform::SDKErrorCode
+  SDKError = CregisCdk::OpenPlatform::SDKError
+  SDKErrorCode = CregisCdk::OpenPlatform::SDKErrorCode
 
   def setup
-    @service = CregisKit::OpenPlatform::CallbackService.new
+    @service = CregisCdk::OpenPlatform::CallbackService.new
     @client = make_client(TestSupport::FakeTransport.new)
   end
 

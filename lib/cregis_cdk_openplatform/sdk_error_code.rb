@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # API error code constants used by SDKError#code.
     module SDKErrorCode

@@ -4,7 +4,7 @@ require 'openssl'
 require_relative 'json_serializer'
 require_relative 'signature'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Signature verification for callback messages pushed by the Cregis
     # platform.

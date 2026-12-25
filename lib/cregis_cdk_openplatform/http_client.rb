@@ -7,7 +7,7 @@ require_relative 'errors'
 require_relative 'json_serializer'
 require_relative 'transports/net_http'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # HTTP client for API requests. Wraps the configured transport (Net::HTTP
     # by default), applies SDK identification headers and unwraps the
@@ -151,7 +151,7 @@ module CregisKit
       end
 
       def log_debug(message)
-        puts "[CregisKit::OpenPlatform] #{message}" if @debug
+        puts "[CregisCdk::OpenPlatform] #{message}" if @debug
       end
     end
   end

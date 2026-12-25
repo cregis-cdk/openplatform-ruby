@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Business error codes thrown by the custody backend behind the gateway.
     module CustodyErrorCode

@@ -2,9 +2,9 @@
 
 Cregis Custody OpenPlatform 的官方 Ruby SDK。覆盖签名算法、HTTP 客户端、统一错误模型、回调验签，以及全部 26 个第三方业务接口。
 
-- Gem 名称：`cregis-kit-openplatform`
-- Require 路径：`cregis_kit_openplatform`
-- 模块：`CregisKit::OpenPlatform`
+- Gem 名称：`cregis-cdk-openplatform`
+- Require 路径：`cregis_cdk_openplatform`
+- 模块：`CregisCdk::OpenPlatform`
 - 零运行时依赖（仅使用 Ruby 标准库：`net/http`、`json`、`digest`、`openssl`、`securerandom`）
 - 支持 Ruby >= 2.6
 
@@ -25,25 +25,25 @@ Cregis Custody OpenPlatform 的官方 Ruby SDK。覆盖签名算法、HTTP 客�
 ## 安装
 
 ```bash
-gem install cregis-kit-openplatform
+gem install cregis-cdk-openplatform
 ```
 
 或在 `Gemfile` 中：
 
 ```ruby
-gem 'cregis-kit-openplatform', '~> 0.1'
+gem 'cregis-cdk-openplatform', '~> 0.1'
 ```
 
 ```ruby
-require 'cregis_kit_openplatform'
+require 'cregis_cdk_openplatform'
 ```
 
 ## 快速开始
 
 ```ruby
-require 'cregis_kit_openplatform'
+require 'cregis_cdk_openplatform'
 
-client = CregisKit::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::Client.new(
   base_url: 'https://custody-sit.cregis.ae/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret'
@@ -89,7 +89,7 @@ unit = client.create_treasury_unit(
 ## 配置
 
 ```ruby
-client = CregisKit::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::Client.new(
   base_url: 'https://custody-sit.cregis.ae/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret',
@@ -116,7 +116,7 @@ client = CregisKit::OpenPlatform::Client.new(
 
 - 也支持传入一个 Hash（包括 camelCase 字符串键，如 `'baseUrl'`、`'appId'`）：
   ```ruby
-  CregisKit::OpenPlatform::Client.new(
+  CregisCdk::OpenPlatform::Client.new(
     'baseUrl' => 'https://custody-sit.cregis.ae/openplatform',
     'appId' => '...',
     'appSecret' => '...'
@@ -124,7 +124,7 @@ client = CregisKit::OpenPlatform::Client.new(
   ```
 - 配置缺失或非法会抛出 `SDKError`，`code` 为 `CONFIG_MISSING_BASE_URL` / `CONFIG_MISSING_APP_ID` / `CONFIG_INVALID_APP_ID` / `CONFIG_MISSING_APP_SECRET`。
 - `client.config` 返回不含 `app_secret` 的配置 Hash。
-- `CregisKit::OpenPlatform::SDK` 是 `Client` 的别名。
+- `CregisCdk::OpenPlatform::SDK` 是 `Client` 的别名。
 
 ## 签名机制
 
@@ -176,15 +176,15 @@ Basic 签名不包含 `authorizationId`。
 | Header | 值 |
 | --- | --- |
 | `Content-Type` | `application/json` |
-| `User-Agent` | `cregis-kit/openplatform-ruby/0.1.0 (ruby)` |
-| `X-SDK-Name` | `cregis-kit/openplatform-ruby` |
+| `User-Agent` | `cregis-cdk/openplatform-ruby/0.1.0 (ruby)` |
+| `X-SDK-Name` | `cregis-cdk/openplatform-ruby` |
 | `X-SDK-Version` | `0.1.0` |
 | `X-SDK-Language` | `ruby` |
 
 ### 5. 签名工具方法
 
 ```ruby
-Signature = CregisKit::OpenPlatform::Signature
+Signature = CregisCdk::OpenPlatform::Signature
 
 Signature.md5('{}')
 Signature.generate_nonce              # 32 位字母数字
@@ -348,8 +348,8 @@ begin
     end
   end
   status 200
-rescue CregisKit::OpenPlatform::SDKError => e
-  if e.code == CregisKit::OpenPlatform::SDKErrorCode::SIGNATURE_INVALID
+rescue CregisCdk::OpenPlatform::SDKError => e
+  if e.code == CregisCdk::OpenPlatform::SDKErrorCode::SIGNATURE_INVALID
     status 401
   else
     raise
@@ -381,7 +381,7 @@ client.on_callback({ headers: headers, body: body }) { |payload, event| ... }
 ### 仅使用回调验签服务
 
 ```ruby
-service = CregisKit::OpenPlatform::CallbackService.new
+service = CregisCdk::OpenPlatform::CallbackService.new
 
 signature = service.build_signature(
   app_secret: 'your-app-secret',
@@ -404,12 +404,12 @@ valid = service.verify_signature(
 
 ## 错误处理
 
-所有 SDK 异常均为 `CregisKit::OpenPlatform::SDKError < StandardError`。
+所有 SDK 异常均为 `CregisCdk::OpenPlatform::SDKError < StandardError`。
 
 ```ruby
 begin
   client.pooling(authorization_id, pooling_request)
-rescue CregisKit::OpenPlatform::SDKError => e
+rescue CregisCdk::OpenPlatform::SDKError => e
   puts e.code            # 错误码（SDKErrorCode 常量或原始数字）
   puts e.error_code      # e.code 的别名
   puts e.http_status     # HTTP 状态码（可能存在）
@@ -467,18 +467,18 @@ end
 
 - `error.api_code`：原始数字业务码；
 - `error.api_constant`（别名 `error.constant`）：符号名，如 `BOARD_NOT_EXIST`；
-- `error.api_meaning`：英文说明；`CregisKit::OpenPlatform::CUSTODY_ERROR_INFO[code].meaning_zh` 为中文说明；
+- `error.api_meaning`：英文说明；`CregisCdk::OpenPlatform::CUSTODY_ERROR_INFO[code].meaning_zh` 为中文说明；
 - `error.category`：`VALIDATION` / `AUTH` / `STATE` / `CAPACITY` / `INFRA`；
 - `error.is_retryable`：托管码按注册表 `retryable` 标记（多数业务错误不可重试，`INFRA` 类可重试）；普通错误按 HTTP 状态 / 错误码判断。
 
 辅助方法：
 
 ```ruby
-CregisKit::OpenPlatform.custody_error?(error)        # 是否为托管业务码错误
-CregisKit::OpenPlatform.retryable_error?(error)     # 是否可重试
-CregisKit::OpenPlatform.custody_error_info(400030)  # => CustodyErrorInfo 或 nil
-CregisKit::OpenPlatform::CUSTODY_ERROR_INFO[400030]
-CregisKit::OpenPlatform::ERROR_CODE_MESSAGES[code]  # 每个 SDKErrorCode 的可读消息
+CregisCdk::OpenPlatform.custody_error?(error)        # 是否为托管业务码错误
+CregisCdk::OpenPlatform.retryable_error?(error)     # 是否可重试
+CregisCdk::OpenPlatform.custody_error_info(400030)  # => CustodyErrorInfo 或 nil
+CregisCdk::OpenPlatform::CUSTODY_ERROR_INFO[400030]
+CregisCdk::OpenPlatform::ERROR_CODE_MESSAGES[code]  # 每个 SDKErrorCode 的可读消息
 ```
 
 重试示例：
@@ -486,11 +486,11 @@ CregisKit::OpenPlatform::ERROR_CODE_MESSAGES[code]  # 每个 SDKErrorCode 的可
 ```ruby
 begin
   client.create_payout(authorization_id, request)
-rescue CregisKit::OpenPlatform::SDKError => e
-  if CregisKit::OpenPlatform.retryable_error?(e)
+rescue CregisCdk::OpenPlatform::SDKError => e
+  if CregisCdk::OpenPlatform.retryable_error?(e)
     # 指数退避重试（网络超时、5xx、可重试的 INFRA 类托管错误等）
     retry_with_backoff
-  elsif CregisKit::OpenPlatform.custody_error?(e)
+  elsif CregisCdk::OpenPlatform.custody_error?(e)
     # 业务错误（如 BOARD_NOT_EXIST / 余额不足），修正参数后再调用
     warn "custody error #{e.api_code} #{e.api_constant}: #{e.message}"
   else
@@ -532,7 +532,7 @@ end
 transport = FakeTransport.new([
   FakeResponse.new('200', '{"code":200,"message":"ok","data":{"ok":true}}')
 ])
-client = CregisKit::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::Client.new(
   base_url: 'https://example.test/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'test-secret',
@@ -543,7 +543,7 @@ result = client.get_authorization_url(permissions: ['read'], state: 's')
 # => { "ok" => true }
 ```
 
-默认实现为 `CregisKit::OpenPlatform::Transports::NetHttp`（基于标准库 `Net::HTTP`，支持 HTTPS 与超时）。
+默认实现为 `CregisCdk::OpenPlatform::Transports::NetHttp`（基于标准库 `Net::HTTP`，支持 HTTPS 与超时）。
 
 ## 运行测试
 
@@ -570,7 +570,7 @@ SDK 行为与 Node SDK 保持一致，以下为 Ruby 实现的显式差异或约
 5. **错误 `details`**：使用字符串键 `'traceId'` / `'apiCode'` 对齐 Node 的 JSON 形态；同时提供 `error.trace_id` / `error.api_code` 等 snake_case 读取方法。`SDKError#constant` 为 `api_constant` 的别名。
 6. **回调处理**：`on_callback` 接收同步 block `{ |payload, event| ... }`，其返回值作为 `on_callback` 的返回值（Ruby 本身同步执行）。
 7. **JSON 数字序列化**：为使签名与 JavaScript `JSON.stringify` 完全一致，签名/请求序列化会将整数值的浮点数格式化为整数（`100.0 -> 100`），并按 JS 规则处理指数与 `-0.0`；这保证同一业务参数在 Node 网关重新序列化后签名仍然一致。
-8. **SDK 标识**：`SDK_NAME = 'cregis-kit/openplatform-ruby'`、`SDK_VERSION = '0.1.0'`、`SDK_LANGUAGE = 'ruby'`，因此 `User-Agent` 为 `cregis-kit/openplatform-ruby/0.1.0 (ruby)`。
+8. **SDK 标识**：`SDK_NAME = 'cregis-cdk/openplatform-ruby'`、`SDK_VERSION = '0.1.0'`、`SDK_LANGUAGE = 'ruby'`，因此 `User-Agent` 为 `cregis-cdk/openplatform-ruby/0.1.0 (ruby)`。
 9. **Ruby 版本**：要求 Ruby >= 2.6，仅依赖标准库，无运行时 gem。
 10. **常量命名**：`SDKErrorCode` / `CustodyErrorCode` 为 Ruby 模块常量（如 `SDKErrorCode::VALIDATION_MISSING_REQUIRED`），`CUSTODY_ERROR_INFO` 为错误码注册表（Ruby 常量大写约定）。
 

@@ -4,7 +4,7 @@ require 'digest/md5'
 require 'securerandom'
 require_relative 'json_serializer'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Message signing utilities.
     #

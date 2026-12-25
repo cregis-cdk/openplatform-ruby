@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
-require_relative 'lib/cregis_kit_openplatform/version'
+require_relative 'lib/cregis_cdk_openplatform/version'
 
 Gem::Specification.new do |spec|
-  spec.name = 'cregis-kit-openplatform'
-  spec.version = CregisKit::OpenPlatform::VERSION
+  spec.name = 'cregis-cdk-openplatform'
+  spec.version = CregisCdk::OpenPlatform::VERSION
   spec.authors = ['Cregis']
   spec.email = ['support@cregis.com']
 
   spec.summary = 'Official Ruby SDK for the Cregis Custody OpenPlatform API'
   spec.description = 'Official Ruby SDK for the Cregis Custody OpenPlatform API: request signing, ' \
                      'HTTP client, error mapping, callback verification and all third-party business endpoints.'
-  spec.homepage = 'https://github.com/cregis-kit/openplatform-ruby'
+  spec.homepage = 'https://github.com/cregis-cdk/openplatform-ruby'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 2.6'
 

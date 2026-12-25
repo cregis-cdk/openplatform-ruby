@@ -5,7 +5,7 @@ $LOAD_PATH.unshift File.expand_path('../lib', __dir__)
 require 'minitest/autorun'
 require 'json'
 
-require 'cregis_kit_openplatform'
+require 'cregis_cdk_openplatform'
 
 module TestSupport
   APP_ID = '00000000-0000-4000-8000-000000000000'
@@ -73,7 +73,7 @@ module TestSupport
       app_secret: APP_SECRET,
       transport: transport
     }.merge(options)
-    CregisKit::OpenPlatform::Client.new(config)
+    CregisCdk::OpenPlatform::Client.new(config)
   end
 
   def parse_body(request)

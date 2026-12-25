@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
-require_relative 'cregis_kit_openplatform/version'
-require_relative 'cregis_kit_openplatform/custody_errors'
-require_relative 'cregis_kit_openplatform/sdk_error_code'
-require_relative 'cregis_kit_openplatform/json_serializer'
-require_relative 'cregis_kit_openplatform/errors'
-require_relative 'cregis_kit_openplatform/signature'
-require_relative 'cregis_kit_openplatform/callback_service'
-require_relative 'cregis_kit_openplatform/transports/net_http'
-require_relative 'cregis_kit_openplatform/http_client'
-require_relative 'cregis_kit_openplatform/client'
+require_relative 'cregis_cdk_openplatform/version'
+require_relative 'cregis_cdk_openplatform/custody_errors'
+require_relative 'cregis_cdk_openplatform/sdk_error_code'
+require_relative 'cregis_cdk_openplatform/json_serializer'
+require_relative 'cregis_cdk_openplatform/errors'
+require_relative 'cregis_cdk_openplatform/signature'
+require_relative 'cregis_cdk_openplatform/callback_service'
+require_relative 'cregis_cdk_openplatform/transports/net_http'
+require_relative 'cregis_cdk_openplatform/http_client'
+require_relative 'cregis_cdk_openplatform/client'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Convenience alias for Client.
     SDK = Client

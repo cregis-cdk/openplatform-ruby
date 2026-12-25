@@ -5,9 +5,9 @@ require_relative 'test_helper'
 class HttpClientTest < Minitest::Test
   include TestSupport
 
-  HttpClient = CregisKit::OpenPlatform::HttpClient
-  SDKError = CregisKit::OpenPlatform::SDKError
-  SDKErrorCode = CregisKit::OpenPlatform::SDKErrorCode
+  HttpClient = CregisCdk::OpenPlatform::HttpClient
+  SDKError = CregisCdk::OpenPlatform::SDKError
+  SDKErrorCode = CregisCdk::OpenPlatform::SDKErrorCode
 
   def test_unwraps_data_when_code_is_0
     http = make_http(TestSupport::FakeTransport.new([
@@ -150,8 +150,8 @@ class HttpClientTest < Minitest::Test
 
     headers = transport.last_request[:headers]
     assert_equal 'application/json', headers['Content-Type']
-    assert_equal 'cregis-kit/openplatform-ruby/0.1.0 (ruby)', headers['User-Agent']
-    assert_equal 'cregis-kit/openplatform-ruby', headers['X-SDK-Name']
+    assert_equal 'cregis-cdk/openplatform-ruby/0.1.0 (ruby)', headers['User-Agent']
+    assert_equal 'cregis-cdk/openplatform-ruby', headers['X-SDK-Name']
     assert_equal '0.1.0', headers['X-SDK-Version']
     assert_equal 'ruby', headers['X-SDK-Language']
   end

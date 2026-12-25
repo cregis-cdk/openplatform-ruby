@@ -5,7 +5,7 @@ require 'timeout'
 require_relative 'custody_errors'
 require_relative 'sdk_error_code'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     # Error raised for every SDK failure (configuration, transport, API and
     # custody business errors).

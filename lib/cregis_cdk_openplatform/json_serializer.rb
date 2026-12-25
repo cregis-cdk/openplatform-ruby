@@ -9,7 +9,7 @@
 # floats. This module normalizes numbers the same way JavaScript does.
 require 'json'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     module JsonSerializer
       extend self

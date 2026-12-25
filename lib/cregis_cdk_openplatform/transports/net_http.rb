@@ -3,7 +3,7 @@
 require 'net/http'
 require 'uri'
 
-module CregisKit
+module CregisCdk
   module OpenPlatform
     module Transports
       # Default HTTP transport backed by Net::HTTP (Ruby stdlib).

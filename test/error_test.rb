@@ -5,10 +5,10 @@ require_relative 'test_helper'
 class SDKErrorTest < Minitest::Test
   include TestSupport
 
-  SDKError = CregisKit::OpenPlatform::SDKError
-  SDKErrorCode = CregisKit::OpenPlatform::SDKErrorCode
-  CustodyErrorCode = CregisKit::OpenPlatform::CustodyErrorCode
-  ERROR_CODE_MESSAGES = CregisKit::OpenPlatform::ERROR_CODE_MESSAGES
+  SDKError = CregisCdk::OpenPlatform::SDKError
+  SDKErrorCode = CregisCdk::OpenPlatform::SDKErrorCode
+  CustodyErrorCode = CregisCdk::OpenPlatform::CustodyErrorCode
+  ERROR_CODE_MESSAGES = CregisCdk::OpenPlatform::ERROR_CODE_MESSAGES
 
   def test_exposes_code_http_status_details_and_retryable
     err = SDKError.new(SDKErrorCode::API_ERROR, 'boom', 500, traceId: 't1')
@@ -146,7 +146,7 @@ class SDKErrorTest < Minitest::Test
     err = SDKError.from_api_response(400_006, 'ACCOUNT_NOT_EXIST', 200)
     assert_equal SDKErrorCode::CUSTODY_STATE_ERROR, err.code
     assert_includes err.message, 'does not belong to this company'
-    info = CregisKit::OpenPlatform.custody_error_info(400_006)
+    info = CregisCdk::OpenPlatform.custody_error_info(400_006)
     assert_includes info.meaning_zh, '账户不存在'
     assert_equal 'ACCOUNT_NOT_EXIST', info.constant
   end
@@ -202,19 +202,19 @@ class SDKErrorTest < Minitest::Test
     auth = SDKError.from_api_response(40_102, 'x', 401)
     retryable = SDKError.from_api_response(400_441, 'x', 200)
 
-    assert CregisKit::OpenPlatform.custody_error?(custody)
-    refute CregisKit::OpenPlatform.custody_error?(auth)
-    refute CregisKit::OpenPlatform.custody_error?(StandardError.new('x'))
-    assert CregisKit::OpenPlatform.retryable_error?(retryable)
-    refute CregisKit::OpenPlatform.retryable_error?(custody)
-    assert CregisKit::OpenPlatform.custody_error_info(400_030)
-    assert_nil CregisKit::OpenPlatform.custody_error_info(99_999)
+    assert CregisCdk::OpenPlatform.custody_error?(custody)
+    refute CregisCdk::OpenPlatform.custody_error?(auth)
+    refute CregisCdk::OpenPlatform.custody_error?(StandardError.new('x'))
+    assert CregisCdk::OpenPlatform.retryable_error?(retryable)
+    refute CregisCdk::OpenPlatform.retryable_error?(custody)
+    assert CregisCdk::OpenPlatform.custody_error_info(400_030)
+    assert_nil CregisCdk::OpenPlatform.custody_error_info(99_999)
   end
 
   def test_registry_is_consistent
     CustodyErrorCode.constants.each do |name|
       code = CustodyErrorCode.const_get(name)
-      info = CregisKit::OpenPlatform::CUSTODY_ERROR_INFO[code]
+      info = CregisCdk::OpenPlatform::CUSTODY_ERROR_INFO[code]
       refute_nil info, "missing registry entry for #{name}"
       assert_equal name.to_s, info.constant
       assert_equal code, info.code
