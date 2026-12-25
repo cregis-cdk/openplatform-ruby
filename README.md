@@ -123,7 +123,7 @@ auth = client.get_authorization_url(
 puts auth['authorizeUrl']
 puts auth['expiresIn']
 
-# 2. 授权完成后，授权页会返回 authorizeId；请在你的后端保存为 authorization_id
+# 2. 授权完成后，授权页会返回 authorizationId；请在你的后端保存为 authorization_id
 authorization_id = '11111111-1111-4111-8111-111111111111'
 unit_id = 123
 
@@ -353,7 +353,7 @@ Signature.calculate_resource_signature(
 - 请求参数 Hash 的键可为 Symbol 或 String；请求字段名沿用接口的 camelCase，`options` / 查询类顶层字段额外兼容 snake_case（如 `page_size` / `pageSize`），SDK 会自动转换为接口字段名后再签名和发送（只提取接口定义的字段，其余忽略；嵌套业务对象请按接口字段名传入）。
 - 响应统一为 `{ code, message, data, traceId }`：`code` 为 `0` 或 `200` 时返回 `data`（解包后的字符串键 Hash / Array）；若响应中没有 `data` 字段，则返回整个响应体 Hash；`data` 为 `null` 时返回 `nil`；其余 `code` 抛 `SDKError`。
 - 分页响应保持接口原始结构（SDK 不做分页包装归一化）。
-- `authorizationId` 通常来自授权页 / Web SDK 在用户授权后返回的 `authorizeId`；`POST /api/thirdparty/oauth/verify` 是 Custody 后台回调网关的内部接口，不是开发者接口，SDK 不提供对应方法。
+- `authorizationId` 通常来自授权页 / Web SDK 在用户授权后返回的 `authorizationId`；`POST /api/thirdparty/oauth/verify` 是 Custody 后台回调网关的内部接口，不是开发者接口，SDK 不提供对应方法。
 
 ### OAuth 授权
 
