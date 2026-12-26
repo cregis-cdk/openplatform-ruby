@@ -64,14 +64,14 @@ class ClientConfigTest < Minitest::Test
 
   def test_accepts_positional_hash_with_camel_case_string_keys
     transport = TestSupport::FakeTransport.new
-    client = CregisCdkClient.new(
+    client = CregisCdkClient.new({
       'baseUrl' => BASE_URL,
       'appId' => APP_ID,
       'appSecret' => APP_SECRET,
       'timeout' => 7,
       'callbackTimestampToleranceMs' => 1234,
       'transport' => transport
-    )
+    })
     assert_equal 7, client.timeout
     assert_equal 1234, client.callback_timestamp_tolerance_ms
   end
