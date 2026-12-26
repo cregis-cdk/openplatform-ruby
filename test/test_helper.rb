@@ -73,7 +73,7 @@ module TestSupport
       app_secret: APP_SECRET,
       transport: transport
     }.merge(options)
-    CregisCdk::OpenPlatform::Client.new(config)
+    CregisCdk::OpenPlatform::CregisCdkClient.new(config)
   end
 
   def parse_body(request)

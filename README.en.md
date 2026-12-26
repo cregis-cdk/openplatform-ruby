@@ -119,7 +119,7 @@ require 'cregis_cdk_openplatform'
 
 - Gem name: `cregis-cdk-openplatform`
 - Require path: `cregis_cdk_openplatform`
-- Module: `CregisCdk::OpenPlatform` (`CregisCdk::OpenPlatform::SDK` is an alias of `CregisCdk::OpenPlatform::Client`)
+- Module: `CregisCdk::OpenPlatform` (`CregisCdk::OpenPlatform::Client` / `SDK` are compatibility aliases of `CregisCdk::OpenPlatform::CregisCdkClient`)
 
 ---
 
@@ -130,7 +130,7 @@ Full flow: create a client → get the authorization URL → query unit accounts
 ```ruby
 require 'cregis_cdk_openplatform'
 
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'http://127.0.0.1:1000', # Local; see "Environment URLs" for SIT / production
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret'
@@ -185,7 +185,7 @@ Request parameter Hashes use the camelCase field names defined by the API, and k
 ## Configuration
 
 ```ruby
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'https://custody-sit.cregis.ae/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret',
@@ -212,7 +212,7 @@ Notes:
 
 - A Hash can also be passed (including camelCase string keys such as `'baseUrl'`, `'appId'`, `'appSecret'`, `'callbackTimestampToleranceMs'`):
   ```ruby
-  CregisCdk::OpenPlatform::Client.new(
+  CregisCdk::OpenPlatform::CregisCdkClient.new(
     'baseUrl' => 'https://custody-sit.cregis.ae/openplatform',
     'appId' => '...',
     'appSecret' => '...'
@@ -253,7 +253,7 @@ end
 transport = FakeTransport.new([
   FakeResponse.new('200', '{"code":200,"message":"ok","data":{"ok":true}}')
 ])
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'https://example.test/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'test-secret',

@@ -10,7 +10,7 @@ module CregisCdk
   module OpenPlatform
     # Cregis OpenPlatform Ruby SDK client.
     #
-    #   client = CregisCdk::OpenPlatform::Client.new(
+    #   client = CregisCdk::OpenPlatform::CregisCdkClient.new(
     #     base_url: 'https://custody-sit.cregis.ae/openplatform',
     #     app_id: '00000000-0000-4000-8000-000000000000',
     #     app_secret: 'your-app-secret'
@@ -19,7 +19,7 @@ module CregisCdk
     # All request payloads use the API's camelCase field names and may be
     # passed as a Hash with symbol or string keys. Responses are returned as
     # Hashes with string keys mirroring the response JSON.
-    class Client
+    class CregisCdkClient
       # Request timeout in seconds.
       DEFAULT_TIMEOUT = 30
 

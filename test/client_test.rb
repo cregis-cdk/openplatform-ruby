@@ -5,7 +5,7 @@ require_relative 'test_helper'
 class ClientConfigTest < Minitest::Test
   include TestSupport
 
-  Client = CregisCdk::OpenPlatform::Client
+  CregisCdkClient = CregisCdk::OpenPlatform::CregisCdkClient
   SDKError = CregisCdk::OpenPlatform::SDKError
   SDKErrorCode = CregisCdk::OpenPlatform::SDKErrorCode
 
@@ -64,7 +64,7 @@ class ClientConfigTest < Minitest::Test
 
   def test_accepts_positional_hash_with_camel_case_string_keys
     transport = TestSupport::FakeTransport.new
-    client = Client.new(
+    client = CregisCdkClient.new(
       'baseUrl' => BASE_URL,
       'appId' => APP_ID,
       'appSecret' => APP_SECRET,
@@ -77,7 +77,7 @@ class ClientConfigTest < Minitest::Test
   end
 
   def test_accepts_keyword_arguments
-    client = Client.new(
+    client = CregisCdkClient.new(
       base_url: BASE_URL,
       app_id: APP_ID,
       app_secret: APP_SECRET,

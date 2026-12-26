@@ -13,8 +13,9 @@ require_relative 'cregis_cdk_openplatform/client'
 
 module CregisCdk
   module OpenPlatform
-    # Convenience alias for Client.
-    SDK = Client
+    # Compatibility aliases for CregisCdkClient.
+    Client = CregisCdkClient
+    SDK = CregisCdkClient
 
     class << self
       # True when +error+ carries a custody business code (4xxxx / 300004 / 120042).

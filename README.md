@@ -119,7 +119,7 @@ require 'cregis_cdk_openplatform'
 
 - Gem 名称：`cregis-cdk-openplatform`
 - Require 路径：`cregis_cdk_openplatform`
-- 模块：`CregisCdk::OpenPlatform`（`CregisCdk::OpenPlatform::SDK` 为 `CregisCdk::OpenPlatform::Client` 的别名）
+- 模块：`CregisCdk::OpenPlatform`（`CregisCdk::OpenPlatform::Client` / `SDK` 为 `CregisCdk::OpenPlatform::CregisCdkClient` 的兼容别名）
 
 ---
 
@@ -130,7 +130,7 @@ require 'cregis_cdk_openplatform'
 ```ruby
 require 'cregis_cdk_openplatform'
 
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'http://127.0.0.1:1000', # 本地；SIT / 生产见「环境地址」
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret'
@@ -185,7 +185,7 @@ client.submit_task(
 ## 配置
 
 ```ruby
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'https://custody-sit.cregis.ae/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'your-app-secret',
@@ -212,7 +212,7 @@ client = CregisCdk::OpenPlatform::Client.new(
 
 - 也支持传入一个 Hash（包括 camelCase 字符串键，如 `'baseUrl'`、`'appId'`、`'appSecret'`、`'callbackTimestampToleranceMs'`）：
   ```ruby
-  CregisCdk::OpenPlatform::Client.new(
+  CregisCdk::OpenPlatform::CregisCdkClient.new(
     'baseUrl' => 'https://custody-sit.cregis.ae/openplatform',
     'appId' => '...',
     'appSecret' => '...'
@@ -253,7 +253,7 @@ end
 transport = FakeTransport.new([
   FakeResponse.new('200', '{"code":200,"message":"ok","data":{"ok":true}}')
 ])
-client = CregisCdk::OpenPlatform::Client.new(
+client = CregisCdk::OpenPlatform::CregisCdkClient.new(
   base_url: 'https://example.test/openplatform',
   app_id: '00000000-0000-4000-8000-000000000000',
   app_secret: 'test-secret',
