@@ -1,0 +1,41 @@
+name: Release Ruby SDK
+
+on:
+  push:
+    tags:
+      - 'ruby-sdk-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Test, build & publish to RubyGems
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Check tag matches gemspec version
+        if: startsWith(github.ref, 'refs/tags/ruby-sdk-v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#ruby-sdk-v}"
+          GEM_VERSION="$(ruby -Ilib -rcregis_cdk_openplatform/version -e 'puts CregisCdk::OpenPlatform::VERSION')"
+          echo "tag=$TAG_VERSION gem=$GEM_VERSION"
+          [ "$TAG_VERSION" = "$GEM_VERSION" ] || { echo "Tag version $TAG_VERSION != gemspec version $GEM_VERSION" >&2; exit 1; }
+
+      - name: Run tests
+        run: rake test
+
+      - name: Build gem
+        run: gem build cregis-cdk-openplatform.gemspec
+
+      - name: Publish to RubyGems
+        env:
+          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_TOKEN }}
+        run: gem push cregis-cdk-openplatform-*.gem
