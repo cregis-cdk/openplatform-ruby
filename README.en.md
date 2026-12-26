@@ -381,6 +381,8 @@ Signature.calculate_resource_signature(
 
 ### OAuth Authorization
 
+> The authorization page language is carried by the returned `authorizeUrl`: the gateway writes a `language` parameter based on the request language (`Accept-Language`, `zh` / `en`), and the authorization page follows it automatically — no extra parameter is needed.
+
 | Method | HTTP Endpoint | Signature | Request Fields | Returns |
 | --- | --- | --- | --- | --- |
 | `get_authorization_url(params)` | `POST /api/thirdparty/oauth/authorizeUrl` | Basic | `state`, `callback` (optional), `token` (optional), `permissions` (optional, recommended to omit, see notes); `redirectUri` is deprecated and will not be sent | `{ 'authorizeUrl' => ..., 'expiresIn' => ... }` |

@@ -381,6 +381,8 @@ Signature.calculate_resource_signature(
 
 ### OAuth 授权
 
+> 授权页语言由返回的 `authorizeUrl` 携带：网关按 `oauth/authorizeUrl` 请求头中的语言（`Accept-Language`，支持 `zh` / `en`）在授权地址上写入 `language` 参数，授权页自动按该语言展示与调用接口，无需额外传参。
+
 | 方法 | HTTP 接口 | 签名 | 请求字段 | 返回 |
 | --- | --- | --- | --- | --- |
 | `get_authorization_url(params)` | `POST /api/thirdparty/oauth/authorizeUrl` | Basic | `state`、`callback`（可选）、`token`（可选）、`permissions`（可选，建议省略，见说明）；`redirectUri` 已废弃且不会发送 | `{ 'authorizeUrl' => ..., 'expiresIn' => ... }` |
