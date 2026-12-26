@@ -58,7 +58,7 @@ The open platform supports three access modes. **The vault runtime environment (
 - Enterprises created through the **third-party platform API** (`merchant/register`) are all of the **SHARED shared TEE type**, with two sharing modes:
   - **Public security domain**: when no independent DEDICATED enterprise provides a TEE environment, the enterprise shares the platform's public TEE security environment.
   - **Private security domain**: when the business service provider (developer) has registered a DEDICATED enterprise in Custody, the enterprises it creates on behalf of merchants share that independent TEE (private security domain).
-- In mode 3, `belongToResourceKey` is automatically injected by the gateway based on the authorization record / app binding; callers **cannot specify `envMode` / `hostEcode` themselves** (the gateway strips these two fields).
+- In mode 3, the environment of hosted enterprises is determined automatically by the host enterprise authorization — no environment parameters are needed.
 - Corresponding SDK methods: authorization `client.get_authorization_url(...)`; creating an enterprise on behalf of a customer in mode 3 `client.register_merchant(request, authorization_id)`.
 
 ---
@@ -414,7 +414,7 @@ Signature.calculate_resource_signature(
 | `init_board(authorization_id, request)` | `POST /api/thirdparty/board/init` | Resource | `guardians`, `threshold`, `lang`, `note` | Board Hash |
 | `update_board(authorization_id, request)` | `POST /api/thirdparty/board/update` | Resource | `guardians`, `threshold`, `businessId`, `lang`, `note`, `validUntilTime` | Audit task Hash |
 
-> When `register_merchant` is passed the optional `authorization_id`, it signs with Resource (carried in `basic.authorizationId`), and the gateway validates the authorization record accordingly and injects `belongToResourceKey`. Typical scenario: hosting a customer enterprise in the **DEDICATED enterprise TEE** environment already enabled for that enterprise — just pass that enterprise's `authorization_id`; you neither need to nor can specify the resource key or `envMode` / `hostEcode` yourself (the gateway strips these fields).
+> When `register_merchant` is passed the optional `authorization_id`, it signs with Resource (carried in `basic.authorizationId`), and the gateway validates the authorization record accordingly and determines the ownership. Typical scenario: hosting a customer enterprise in the **DEDICATED enterprise TEE** environment already enabled for that enterprise — just pass that enterprise's `authorization_id`.
 
 ### Coins / Fund Controls / Whitelist
 

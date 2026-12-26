@@ -58,7 +58,7 @@ Cregis 托管开放平台官方 Ruby SDK（服务端），覆盖 **OAuth 授权�
 - 通过**三方平台接口**（`merchant/register`）创建的企业都是 **SHARED 共享 TEE 类型**，分两种共享模式：
   - **公共安全域**：没有独立的 DEDICATED 企业提供 TEE 环境时，企业共享平台公共 TEE 安全环境。
   - **私有安全域**：业务服务商（开发者）在 Custody 注册了 DEDICATED 企业时，其为商户代建的企业共享该独立 TEE（私有安全域）。
-- 模式 3 的 `belongToResourceKey` 由网关按授权记录 / 应用绑定自动注入，调用方**不能自行指定 `envMode` / `hostEcode`**（网关会剥离这两个字段）。
+- 模式 3 代建企业的环境归属由宿主企业授权自动确定，无需自行传入环境参数。
 - 本 SDK 对应方法：授权 `client.get_authorization_url(...)`；模式 3 代建企业 `client.register_merchant(request, authorization_id)`。
 
 ---
@@ -414,7 +414,7 @@ Signature.calculate_resource_signature(
 | `init_board(authorization_id, request)` | `POST /api/thirdparty/board/init` | Resource | `guardians`, `threshold`, `lang`, `note` | Board Hash |
 | `update_board(authorization_id, request)` | `POST /api/thirdparty/board/update` | Resource | `guardians`, `threshold`, `businessId`, `lang`, `note`, `validUntilTime` | 审计任务 Hash |
 
-> `register_merchant` 传入可选的 `authorization_id` 后按 Resource 签名（`basic.authorizationId` 携带），网关会据此校验授权记录并注入 `belongToResourceKey`。典型场景：把客户企业托管到该企业已开通的 **DEDICATED 企业 TEE** 环境——只需传该企业对应的 `authorization_id`，无需也不能自行指定资源 key 或 `envMode` / `hostEcode`（网关会剥离这些字段）。
+> `register_merchant` 传入可选的 `authorization_id` 后按 Resource 签名（`basic.authorizationId` 携带），网关会据此校验授权记录并确定归属。典型场景：把客户企业托管到该企业已开通的 **DEDICATED 企业 TEE** 环境——只需传该企业对应的 `authorization_id`。
 
 ### 币种 / 资金控制 / 白名单
 
